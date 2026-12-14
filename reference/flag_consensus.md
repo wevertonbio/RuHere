@@ -1,6 +1,6 @@
 # Get consensus across multiple flags
 
-This functions creates a new column representing the consensus across
+This function creates a new column representing the consensus across
 multiple flag columns. The consensus can be computed in two ways:
 
 - `"all_true"`: A record passes the consensus (`TRUE`) only if **all**
@@ -31,14 +31,14 @@ flag_consensus(
 - flags:
 
   (character) a string vector with the names of the flags to be used in
-  the consensus evaluation. See details for see the options.
+  the consensus evaluation. See Details for available options.
 
 - consensus_rule:
 
   (character) A string specifying how the consensus should be computed.
   Options are `"all_true"` (record passes the consensus only when
   **all** flags are `TRUE`) or `"any_true"` (record passes the consensus
-  when **at least one** flag is `TRUE`). Default is `"all_true"`
+  when **at least one** flag is `TRUE`). Default is `"all_true"`.
 
 - flag_name:
 
@@ -74,7 +74,7 @@ category (metadata-based, range-based, or thinning-related).
 data("occ_flagged", package = "RuHere")
 
 # Get consensus using florabr, wcvp, and iucn flags
- # Valid (TRUE) only when all flags are TRUE
+# Valid (TRUE) only when all flags are TRUE
 occ_consensus_all <- flag_consensus(occ = occ_flagged,
                                     flags = c("florabr", "wcvp", "iucn"),
                                     consensus_rule = "all_true")

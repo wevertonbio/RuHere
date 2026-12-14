@@ -92,8 +92,8 @@ available flag types.</p></dd>
 
 
 <dt id="arg-species">species<a class="anchor" aria-label="anchor" href="#arg-species"></a></dt>
-<dd><p>(character) name of the species to subset and plot. Default is
-<code>NULL</code>, meaning that all records for all species are plotted.</p></dd>
+<dd><p>(character) name(s) of the species to subset and plot. Default
+is <code>NULL</code>, meaning that all records for all species are plotted.</p></dd>
 
 
 <dt id="arg-long">long<a class="anchor" aria-label="anchor" href="#arg-long"></a></dt>
@@ -113,39 +113,41 @@ Default is <code>"all"</code>.</p></dd>
 
 
 <dt id="arg-additional-flags">additional_flags<a class="anchor" aria-label="anchor" href="#arg-additional-flags"></a></dt>
-<dd><p>(character) an optional named character vector with
-the names of additional logical columns to be used as flags. Default is <code>NULL</code>.</p></dd>
+<dd><p>(character) an optional character vector with the
+names of additional logical columns in <code>occ</code> to be used as flags. Default is
+<code>NULL</code>.</p></dd>
 
 
 <dt id="arg-names-additional-flags">names_additional_flags<a class="anchor" aria-label="anchor" href="#arg-names-additional-flags"></a></dt>
-<dd><p>(character) an optional different name to the
-flag provided in <code>additional_flags</code> to be shown in the map. Only applicable
-if <code>additional_flags</code> is not NULL.</p></dd>
+<dd><p>(character) display names for the flags
+provided in <code>additional_flags</code> to be shown in the map legend. Required when
+<code>additional_flags</code> is not <code>NULL</code> and must have the same length as
+<code>additional_flags</code>. Default is <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-col-additional-flags">col_additional_flags<a class="anchor" aria-label="anchor" href="#arg-col-additional-flags"></a></dt>
-<dd><p>(character) if <code>additional_flags</code> is provided,
-the color of the records flagged in this column. Obligatory if
-<code>additional_flags</code> is not NULL.</p></dd>
+<dd><p>(character) colors for the records flagged in
+<code>additional_flags</code>. Required when <code>additional_flags</code> is not <code>NULL</code> and must
+have the same length as <code>additional_flags</code>. Default is <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-show-no-flagged">show_no_flagged<a class="anchor" aria-label="anchor" href="#arg-show-no-flagged"></a></dt>
 <dd><p>(logical) whether to display records that did not
-receive any flag.Default is TRUE.</p></dd>
+receive any flag. Default is <code>TRUE</code>.</p></dd>
 
 
 <dt id="arg-cex">cex<a class="anchor" aria-label="anchor" href="#arg-cex"></a></dt>
-<dd><p>(numeric) point size for plotting occurrences. Default is 6.</p></dd>
+<dd><p>(numeric) point size for plotting occurrences. Default is <code>6</code>.</p></dd>
 
 
 <dt id="arg-lwd">lwd<a class="anchor" aria-label="anchor" href="#arg-lwd"></a></dt>
-<dd><p>(numeric) line width for point borders. Default is 2.</p></dd>
+<dd><p>(numeric) line width for point borders. Default is <code>2</code>.</p></dd>
 
 
 <dt id="arg-col-points">col_points<a class="anchor" aria-label="anchor" href="#arg-col-points"></a></dt>
-<dd><p>(character) A <strong>named vector</strong> assigning colors to each
+<dd><p>(character) a <strong>named vector</strong> assigning colors to each
 flag. If <code>NULL</code>, default colors from the internal object
-<code><a href="flag_colors.html">RuHere::flag_colors()</a></code> are used.</p></dd>
+<code><a href="flag_colors.html">RuHere::flag_colors</a></code> are used.</p></dd>
 
 
 <dt id="arg-label">label<a class="anchor" aria-label="anchor" href="#arg-label"></a></dt>
@@ -155,8 +157,8 @@ Default is <code>NULL</code>, in which case the record's row number is displayed
 
 <dt id="arg-map-types">map.types<a class="anchor" aria-label="anchor" href="#arg-map-types"></a></dt>
 <dd><p>(character) background map layers to display. Defaults to
-c("OpenStreetMap", "Esri.WorldImagery", "OpenTopoMap", "CartoDB.Positron",
-"CartoDB.DarkMatter"). See <code><a href="https://r-spatial.github.io/mapview/reference/mapView.html" class="external-link">?mapview::mapview</a></code> for additional options.</p></dd>
+<code>c("OpenStreetMap", "Esri.WorldImagery", "OpenTopoMap", "CartoDB.Positron", "CartoDB.DarkMatter")</code>.
+See <code><a href="https://r-spatial.github.io/mapview/reference/mapView.html" class="external-link">?mapview::mapview</a></code> for additional options.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -165,21 +167,21 @@ c("OpenStreetMap", "Esri.WorldImagery", "OpenTopoMap", "CartoDB.Positron",
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An interactive mapview object displaying flagged and optionally unflagged
+    <p>An interactive <code>mapview</code> object displaying flagged and optionally unflagged
 occurrence records.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The following flags are available: correct_country, correct_state, cultivated,
-fossil, inaturalist, faunabr, florabr, wcvp, iucn, duplicated, thin_geo,
-thin_env, .val, .equ, .zer, .cap, .cen, .sea, .urb, .otl, .gbf, .inst, and
-.aohi.</p>
-<p>These flags are typically generated by functions in the <code>RuHere</code> or
-<code>CoordinateCleaner</code>workflow to identify potential data-quality issues in
-occurrence records.</p>
-<p>Users may also supply additional logical columns using
-<code>additional_flags</code>, optionally providing alternative display names
-(<code>names_additional_flags</code>) and colors (<code>col_additional_flags</code>).</p>
+    <p>The following built-in flags are recognized when <code>flags = "all"</code> (or can be
+passed individually without the <code>_flag</code> suffix): <code>correct_country</code>,
+<code>correct_state</code>, <code>cultivated</code>, <code>fossil</code>, <code>inaturalist</code>, <code>faunabr</code>,
+<code>florabr</code>, <code>wcvp</code>, <code>iucn</code>, <code>bien</code>, <code>duplicated</code>, <code>thin_geo</code>, <code>thin_env</code>,
+<code>consensus</code>, <code>year</code>, as well as <code>CoordinateCleaner</code> flags (<code>.val</code>, <code>.equ</code>,
+<code>.zer</code>, <code>.cap</code>, <code>.cen</code>, <code>.sea</code>, <code>.urb</code>, <code>.otl</code>, <code>.gbf</code>, <code>.inst</code>, and
+<code>.aohi</code>).</p>
+<p>Users may also supply additional logical columns using <code>additional_flags</code>,
+providing corresponding display names (<code>names_additional_flags</code>) and colors
+(<code>col_additional_flags</code>).</p>
     </div>
 
     <div class="section level2">

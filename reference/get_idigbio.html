@@ -160,11 +160,23 @@ fields.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="co">## search for a single species</span></span></span>
 <span class="r-in"><span><span class="va">records_basic</span> <span class="op">&lt;-</span> <span class="fu">get_idigbio</span><span class="op">(</span>species <span class="op">=</span> <span class="st">"Arecaceae"</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Error during API request: HTTP failure: 410</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> Error message from API server: The legacy iDigBio API has been retired. Data remains available through https://idigbio.gbif.us and the GBIF API. 
+</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> HTTP failure: 410</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> Error message from API server: The legacy iDigBio API has been retired. Data remains available through https://idigbio.gbif.us and the GBIF API. 
+</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## search for multiple species</span></span></span>
 <span class="r-in"><span><span class="va">records_multiple</span> <span class="op">&lt;-</span> <span class="fu">get_idigbio</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  species <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Araucaria angustifolia"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  limit <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Error during API request: HTTP failure: 410</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> Error message from API server: The legacy iDigBio API has been retired. Data remains available through https://idigbio.gbif.us and the GBIF API. 
+</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> HTTP failure: 410</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> Error message from API server: The legacy iDigBio API has been retired. Data remains available through https://idigbio.gbif.us and the GBIF API. 
+</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## save results as a compressed RDS file</span></span></span>
 <span class="r-in"><span><span class="va">records_saved_rds</span> <span class="op">&lt;-</span> <span class="fu">get_idigbio</span><span class="op">(</span></span></span>
@@ -175,10 +187,12 @@ fields.</p>
 <span class="r-in"><span>  save <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>  compress <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>  file.format <span class="op">=</span> <span class="st">"rds"</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Error during API request: HTTP failure: 500</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> Error message from API server: {"error":"Internal Server Error"}</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> HTTP failure: 500</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> Error message from API server: {"error":"Internal Server Error"}</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Error during API request: HTTP failure: 410</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> Error message from API server: The legacy iDigBio API has been retired. Data remains available through https://idigbio.gbif.us and the GBIF API. 
+</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> HTTP failure: 410</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> Error message from API server: The legacy iDigBio API has been retired. Data remains available through https://idigbio.gbif.us and the GBIF API. 
+</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

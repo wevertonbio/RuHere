@@ -108,11 +108,23 @@ requested fields.
 # \donttest{
 ## search for a single species
 records_basic <- get_idigbio(species = "Arecaceae")
+#> Warning: Error during API request: HTTP failure: 410
+#> Error message from API server: The legacy iDigBio API has been retired. Data remains available through https://idigbio.gbif.us and the GBIF API. 
+
+#> Error: HTTP failure: 410
+#> Error message from API server: The legacy iDigBio API has been retired. Data remains available through https://idigbio.gbif.us and the GBIF API. 
+
 
 ## search for multiple species
 records_multiple <- get_idigbio(
   species = c("Araucaria angustifolia"),
   limit = 100)
+#> Warning: Error during API request: HTTP failure: 410
+#> Error message from API server: The legacy iDigBio API has been retired. Data remains available through https://idigbio.gbif.us and the GBIF API. 
+
+#> Error: HTTP failure: 410
+#> Error message from API server: The legacy iDigBio API has been retired. Data remains available through https://idigbio.gbif.us and the GBIF API. 
+
 
 ## save results as a compressed RDS file
 records_saved_rds <- get_idigbio(
@@ -123,9 +135,11 @@ records_saved_rds <- get_idigbio(
   save = TRUE,
   compress = TRUE,
   file.format = "rds")
-#> Warning: Error during API request: HTTP failure: 500
-#> Error message from API server: {"error":"Internal Server Error"}
-#> Error: HTTP failure: 500
-#> Error message from API server: {"error":"Internal Server Error"}
+#> Warning: Error during API request: HTTP failure: 410
+#> Error message from API server: The legacy iDigBio API has been retired. Data remains available through https://idigbio.gbif.us and the GBIF API. 
+
+#> Error: HTTP failure: 410
+#> Error message from API server: The legacy iDigBio API has been retired. Data remains available through https://idigbio.gbif.us and the GBIF API. 
+
 # }
 ```

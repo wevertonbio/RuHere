@@ -22,7 +22,6 @@ problematic:
 # Load packages
 library(RuHere)
 library(terra)
-#> terra 1.9.50
 library(mapview)
 
 # Import occurrence data
@@ -380,7 +379,7 @@ records were flagged.
 
 # Best distance selected
 occ_env_moran$n_bins
-#> [1] "70"
+#> [1] 70
 # Number of flagged records using this distance to thin
 sum(!occ_env_moran$occ$thin_env_flag)
 #> [1] 1659

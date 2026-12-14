@@ -157,6 +157,7 @@ occ <- remove_flagged(occ_flagged)
 # Generate heatmap
 heatmap <- spatial_kde(occ = occ, resolution = 0.25, buffer_extent = 50,
                        radius = 2)
+#> Warning: [convHull] method is deprecated, please use 'hull(type='convex')'
 # Plot heatmap with terra
 terra::plot(heatmap)
 

@@ -240,7 +240,7 @@ occ_env_moran <- flag_env_moran(occ = occ,
 #> Calculating spatial autocorrelation using Moran Index...
 # Selected number of bins
 occ_env_moran$n_bins
-#> [1] "50"
+#> [1] 50
 # Number of flagged and unflagged records
 sum(occ_env_moran$occ$thin_env_flag) #Retained
 #> [1] 691

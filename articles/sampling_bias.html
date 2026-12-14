@@ -100,7 +100,6 @@ flagged as potentially problematic:</p>
 <code class="sourceCode R"><span><span class="co"># Load packages</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wevertonbio.github.io/RuHere/">RuHere</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rspatial.org/" class="external-link">terra</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; terra 1.9.50</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/r-spatial/mapview" class="external-link">mapview</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Import occurrence data</span></span>
@@ -373,7 +372,7 @@ records were flagged.</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Best distance selected</span></span>
 <span><span class="va">occ_env_moran</span><span class="op">$</span><span class="va">n_bins</span></span>
-<span><span class="co">#&gt; [1] "70"</span></span>
+<span><span class="co">#&gt; [1] 70</span></span>
 <span><span class="co"># Number of flagged records using this distance to thin</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">!</span><span class="va">occ_env_moran</span><span class="op">$</span><span class="va">occ</span><span class="op">$</span><span class="va">thin_env_flag</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 1659</span></span></code></pre></div>
