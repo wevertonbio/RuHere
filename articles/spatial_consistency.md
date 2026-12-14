@@ -66,9 +66,9 @@ data("occurrences", package = "RuHere")
 table(occurrences$species)
 #> 
 #>     Araucaria angustifolia       Cyanocorax caeruleus 
-#>                        924                       1035 
+#>                        923                       1030 
 #> Handroanthus serratifolius 
-#>                       2121
+#>                       2118
 ```
 
 ### Standardizing countries (`standardize_countries`)

@@ -83,7 +83,7 @@ sum_flags <- count_flags(occ = occ_flagged)
 table(sum_flags$total_flags)
 #> 
 #>    0    1    2    3    4 
-#> 2426   46  163   14    7 
+#> 2415   46  159   14    6 
 
 # Plot histogram
 hist(sum_flags$total_flags,

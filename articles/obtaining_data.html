@@ -86,10 +86,9 @@
 </h2>
 <p>Species occurrence records are the foundation of biodiversity
 studies. However, working with multiple data sources (such as GBIF,
-SpeciesLink, BIEN, and iDigBio) presents two major challenges: data
-acquisition and format standardization. Each database uses different
-column names and structures, creating a potential problem for
-researchers.</p>
+SpeciesLink, and BIEN) presents two major challenges: data acquisition
+and format standardization. Each database uses different column names
+and structures, creating a potential problem for researchers.</p>
 <p>Here, we will use as example the species <em>Araucaria
 angustifolia</em>, also known as the Paraná Pine. It is an emblematic
 coniferous tree native to the subtropical highlands of Brazil,
@@ -146,9 +145,6 @@ published biodiversity data papers.</li>
 in the output of <code><a href="../reference/get_datapaper.html">get_datapaper()</a></code> and prints the appropriate
 bibliographic citations.</li>
 <li>
-<code><a href="../reference/get_idigbio.html">get_idigbio()</a></code>: downloads species occurrence records
-from the iDigBio (Integrated Digitized Biocollections) database.</li>
-<li>
 <code><a href="../reference/format_columns.html">format_columns()</a></code>: formats and standardizes column names
 and data types of an occurrence dataset using a built-in template or a
 custom metadata object.</li>
@@ -194,8 +190,8 @@ required. You can create and check your API key at: <a href="https://specieslink
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/set_specieslink_credentials.html">set_specieslink_credentials</a></span><span class="op">(</span>specieslink_key <span class="op">=</span> <span class="st">"your_api_key"</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <blockquote>
 <p>Note: Only GBIF and SpeciesLink require credentials to be configured
-beforehand. The BIEN and iDigBio databases do not require API
-authentication for retrieving occurrence data.</p>
+beforehand. The BIEN database does not require API authentication for
+retrieving occurrence data.</p>
 </blockquote>
 </div>
 </div>
@@ -300,11 +296,11 @@ only the request key:</p>
 <span><span class="co">#&gt; NULL</span></span></code></pre></div>
 </div>
 <div class="section level3">
-<h3 id="specieslink-bien-and-idigbio">SpeciesLink, BIEN, and iDigBio<a class="anchor" aria-label="anchor" href="#specieslink-bien-and-idigbio"></a>
+<h3 id="specieslink-and-bien">SpeciesLink and BIEN<a class="anchor" aria-label="anchor" href="#specieslink-and-bien"></a>
 </h3>
 <p>GBIF is the most used database for obtaining occurrence records.
 However, unique records can be found in other databases. In the RuHere
-package, we implement functions for downloading records from 3 other
+package, we implement functions for downloading records from two other
 databases:</p>
 <ul>
 <li>SpeciesLink: a large-scale biodiversity information portal created
@@ -312,8 +308,6 @@ in Brazil. Most of the records found in <a href="https://specieslink.net/" class
 but it also provide unique records.</li>
 <li>BIEN: occurrence records cleaned and standardized by the <a href="https://bien.nceas.ucsb.edu/bien/" class="external-link">Botanical Information and
 Ecology Network</a>.</li>
-<li>iDigBio: occurrence records cleaned and standardized by the <a href="https://www.idigbio.org/" class="external-link">Integrated Digitized Biocollections
-project</a>.</li>
 </ul>
 <p>These databases allow direct downloading through a single function
 call.</p>
@@ -326,10 +320,7 @@ call.</p>
 <span>                     cultivated <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>                     natives.only <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>                     verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Getting page 1 of records</span></span>
-<span></span>
-<span><span class="co"># iDigBio: </span></span>
-<span><span class="va">occ_idig</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_idigbio.html">get_idigbio</a></span><span class="op">(</span>species <span class="op">=</span> <span class="st">"Araucaria angustifolia"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co">#&gt; Getting page 1 of records</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="data-papers">Data papers<a class="anchor" aria-label="anchor" href="#data-papers"></a>
@@ -489,10 +480,7 @@ clean binomials, and fixes data types.</p>
 <span><span class="co">#&gt; Warning: NAs introduced by coercion&gt; </span></span>
 <span></span>
 <span><span class="co"># Standardizing BIEN</span></span>
-<span><span class="va">bien_std</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/format_columns.html">format_columns</a></span><span class="op">(</span><span class="va">occ_bien</span>, metadata <span class="op">=</span> <span class="st">"bien"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Standardizing iDigBio</span></span>
-<span><span class="va">idig_std</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/format_columns.html">format_columns</a></span><span class="op">(</span><span class="va">occ_idig</span>, metadata <span class="op">=</span> <span class="st">"idigbio"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">bien_std</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/format_columns.html">format_columns</a></span><span class="op">(</span><span class="va">occ_bien</span>, metadata <span class="op">=</span> <span class="st">"bien"</span><span class="op">)</span></span></code></pre></div>
 <p>You may sometimes encounter the warning
 <code>“NAs introduced by coercion”</code>. This occurs when a column
 that is expected to store numeric values (for example, a year) contains
@@ -507,17 +495,17 @@ function.</p>
 <code class="sourceCode R"><span><span class="va">all_occ</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bind_here.html">bind_here</a></span><span class="op">(</span><span class="va">gbif_std</span>, <span class="va">sl_std</span>, <span class="va">bien_std</span>, <span class="va">idig_std</span>, <span class="va">dp_araucaria</span><span class="op">)</span></span>
 <span><span class="co"># Number of records by database</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">all_occ</span><span class="op">$</span><span class="va">data_source</span><span class="op">)</span></span>
-<span><span class="co">#&gt;       bien        gbif     idigbio specieslink  atlantic_epiphyte    dryflor </span></span>
-<span><span class="co">#&gt;        137        3000        1271        1224               518           1</span></span></code></pre></div>
+<span><span class="co">#&gt;       bien        gbif   specieslink  atlantic_epiphyte    dryflor </span></span>
+<span><span class="co">#&gt;        137        3000   1224               518           1</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="customizing-metadata-create_metadata">Customizing Metadata (<code>create_metadata</code>)<a class="anchor" aria-label="anchor" href="#customizing-metadata-create_metadata"></a>
 </h3>
 <p>The functions above automatically standardize your data because the
 package contains internal metadata templates (“presets”) for GBIF,
-SpeciesLink, BIEN, and iDigBio. However, if you import occurrence data
-from an external source (e.g., a local CSV file) with different column
-names, you must first create a metadata template using
+SpeciesLink, and BIEN. However, if you import occurrence data from an
+external source (e.g., a local CSV file) with different column names,
+you must first create a metadata template using
 <code><a href="../reference/create_metadata.html">create_metadata()</a></code>. This maps your original column names to
 the package’s standardized schema.</p>
 <p>The following example demonstrates how to handle data from an

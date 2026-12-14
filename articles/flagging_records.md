@@ -107,10 +107,8 @@ occ_split <- remove_invalid_coordinates(
 
 # Records with invalid coordinates
 occ_split$invalid[, c("species", "decimalLongitude", "decimalLatitude")]
-#>                         species decimalLongitude decimalLatitude
-#> 376      Araucaria angustifolia               NA              NA
-#> 3606       Cyanocorax caeruleus               NA              NA
-#> 3768 Handroanthus serratifolius               NA              NA
+#> [1] species          decimalLongitude decimalLatitude 
+#> <0 rows> (or 0-length row.names)
 
 # Update the main 'occ' data frame to contain only the valid records
 occ <- occ_split$valid
@@ -209,7 +207,7 @@ collected before 1980:
 occ <- flag_year(occ, lower_limit = 1980, 
                  upper_limit = NULL) #We could specify a upper limit as well
 sum(!occ$year_flag) #Number of flagged records
-#> [1] 198
+#> [1] 193
 ```
 
   
@@ -244,7 +242,7 @@ RuHere provides several options to deal with duplicates:
 
 # Flag records and keep the most recent and preferably from GBIF:
 # Create vector to prioritize gbif records
-preferable_datasource <- c("gbif", "specieslink", "idigbio")
+preferable_datasource <- c("gbif", "specieslink")
 occ_dup1 <- flag_duplicates(occ = new_occ, continuous_variable = "year",
                             categorical_variable = "data_source", 
                             priority_categories = preferable_datasource)
@@ -344,7 +342,7 @@ occ <- clean_coordinates(x = occ,
 #> Flagged 7 records.
 #> Testing biodiversity institutions
 #> Flagged 6 records.
-#> Flagged 39 of 4077 records, EQ = 0.01.
+#> Flagged 39 of 4071 records, EQ = 0.01.
 ```
 
   
@@ -442,14 +440,14 @@ occ_consensus <- flag_consensus(occ,
 occ_consensus_flagged <- occ_consensus[!occ_consensus$old_cultivated, ]
 occ_consensus_flagged[, c("species", "cultivated_flag", "year_flag", "old_cultivated")]
 #>                         species cultivated_flag year_flag old_cultivated
-#> 1371     Araucaria angustifolia           FALSE     FALSE          FALSE
-#> 1375     Araucaria angustifolia           FALSE     FALSE          FALSE
-#> 1381     Araucaria angustifolia           FALSE     FALSE          FALSE
-#> 1388     Araucaria angustifolia           FALSE     FALSE          FALSE
-#> 1403     Araucaria angustifolia           FALSE     FALSE          FALSE
-#> 1416     Araucaria angustifolia           FALSE     FALSE          FALSE
-#> 1424     Araucaria angustifolia           FALSE     FALSE          FALSE
-#> 4769 Handroanthus serratifolius           FALSE     FALSE          FALSE
+#> 862      Araucaria angustifolia           FALSE     FALSE          FALSE
+#> 866      Araucaria angustifolia           FALSE     FALSE          FALSE
+#> 871      Araucaria angustifolia           FALSE     FALSE          FALSE
+#> 878      Araucaria angustifolia           FALSE     FALSE          FALSE
+#> 888      Araucaria angustifolia           FALSE     FALSE          FALSE
+#> 899      Araucaria angustifolia           FALSE     FALSE          FALSE
+#> 907      Araucaria angustifolia           FALSE     FALSE          FALSE
+#> 2853 Handroanthus serratifolius           FALSE     FALSE          FALSE
 ```
 
   
@@ -520,13 +518,13 @@ occ_cleaned <- remove_flagged(occ = occ,
 
 # Total number of records
 nrow(occ)
-#> [1] 4077
+#> [1] 4071
 # Number of valid records
 nrow(occ_cleaned)
-#> [1] 3816
+#> [1] 3815
 # Number of records removed
 nrow(occ) - nrow(occ_cleaned)
-#> [1] 261
+#> [1] 256
 ```
 
 We can inspect the directory specified in `path_to_save` to see the
@@ -577,8 +575,8 @@ flag_summary$df_summary
 #> 9  Country-Province centroid    7
 #> 8           Capital centroid   23
 #> 1                 Cultivated   37
-#> 4                Out of year  198
-#> 11                     Valid 3818
+#> 4                Out of year  193
+#> 11                     Valid 3817
 ```
 
   

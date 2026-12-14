@@ -119,9 +119,6 @@
   : Identify Environmental Blocks and Group Nearby Records in
   Environmental Space
 
-- [`get_idigbio()`](https://wevertonbio.github.io/RuHere/reference/get_idigbio.md)
-  : get_idigbio
-
 - [`get_specieslink()`](https://wevertonbio.github.io/RuHere/reference/get_specieslink.md)
   : Download occurrence records from SpeciesLink
 
@@ -158,9 +155,6 @@
   :
 
   Occurrence records of *Araucaria angustifolia* from GBIF
-
-- [`occ_idig`](https://wevertonbio.github.io/RuHere/reference/occ_idig.md)
-  : Occurrence records of azure jay from iDigBio
 
 - [`occ_splink`](https://wevertonbio.github.io/RuHere/reference/occ_splink.md)
   : Occurrence records of azure jay from SpeciesLink

@@ -9,9 +9,9 @@ georeferenced records for three species:
 
 - *Handroanthus serratifolius* (Yellow trumpet tree)
 
-Records were retrieved from **GBIF**, **speciesLink**, **BIEN**, and
-**iDigBio**, standardized through the package workflow, merged, and
-cleaned to remove duplicates.
+Records were retrieved from **GBIF**, **speciesLink**, and **BIEN**, and
+standardized through the package workflow, merged, and cleaned to remove
+duplicates.
 
 ## Usage
 
@@ -83,7 +83,7 @@ head(occurrences)
 table(occurrences$species)
 #> 
 #>     Araucaria angustifolia       Cyanocorax caeruleus 
-#>                        924                       1035 
+#>                        923                       1030 
 #> Handroanthus serratifolius 
-#>                       2121 
+#>                       2118 
 ```

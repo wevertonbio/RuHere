@@ -4,8 +4,8 @@
 
 Species occurrence records are the foundation of biodiversity studies.
 However, working with multiple data sources (such as GBIF, SpeciesLink,
-BIEN, and iDigBio) presents two major challenges: data acquisition and
-format standardization. Each database uses different column names and
+and BIEN) presents two major challenges: data acquisition and format
+standardization. Each database uses different column names and
 structures, creating a potential problem for researchers.
 
 Here, we will use as example the species *Araucaria angustifolia*, also
@@ -59,9 +59,6 @@ library(RuHere)
   identifies the data sources present in the output of
   [`get_datapaper()`](https://wevertonbio.github.io/RuHere/reference/get_datapaper.md)
   and prints the appropriate bibliographic citations.
-- [`get_idigbio()`](https://wevertonbio.github.io/RuHere/reference/get_idigbio.md):
-  downloads species occurrence records from the iDigBio (Integrated
-  Digitized Biocollections) database.
 - [`format_columns()`](https://wevertonbio.github.io/RuHere/reference/format_columns.md):
   formats and standardizes column names and data types of an occurrence
   dataset using a built-in template or a custom metadata object.
@@ -110,8 +107,8 @@ set_specieslink_credentials(specieslink_key = "your_api_key", verbose = FALSE)
 ```
 
 > Note: Only GBIF and SpeciesLink require credentials to be configured
-> beforehand. The BIEN and iDigBio databases do not require API
-> authentication for retrieving occurrence data.
+> beforehand. The BIEN database does not require API authentication for
+> retrieving occurrence data.
 
 ## Data acquisition
 
@@ -242,11 +239,11 @@ rgbif::gbif_citation(gbif_req[1])
 #> NULL
 ```
 
-### SpeciesLink, BIEN, and iDigBio
+### SpeciesLink and BIEN
 
 GBIF is the most used database for obtaining occurrence records.
 However, unique records can be found in other databases. In the RuHere
-package, we implement functions for downloading records from 3 other
+package, we implement functions for downloading records from two other
 databases:
 
 - SpeciesLink: a large-scale biodiversity information portal created in
@@ -255,9 +252,6 @@ databases:
   also provide unique records.
 - BIEN: occurrence records cleaned and standardized by the [Botanical
   Information and Ecology Network](https://bien.nceas.ucsb.edu/bien/).
-- iDigBio: occurrence records cleaned and standardized by the
-  [Integrated Digitized Biocollections
-  project](https://www.idigbio.org/).
 
 These databases allow direct downloading through a single function call.
 
@@ -272,9 +266,6 @@ occ_bien <- get_bien(species = "Araucaria angustifolia",
                      natives.only = TRUE,
                      verbose = FALSE)
 #> Getting page 1 of records
-
-# iDigBio: 
-occ_idig <- get_idigbio(species = "Araucaria angustifolia")
 ```
 
 ### Data papers
@@ -445,9 +436,6 @@ sl_std <- format_columns(occ_sl, metadata = "specieslink", check_encoding = TRUE
 
 # Standardizing BIEN
 bien_std <- format_columns(occ_bien, metadata = "bien")
-
-# Standardizing iDigBio
-idig_std <- format_columns(occ_idig, metadata = "idigbio")
 ```
 
 You may sometimes encounter the warning `“NAs introduced by coercion”`.
@@ -469,17 +457,17 @@ Now, we can safelly bind the occurrences:
 all_occ <- bind_here(gbif_std, sl_std, bien_std, idig_std, dp_araucaria)
 # Number of records by database
 table(all_occ$data_source)
-#>       bien        gbif     idigbio specieslink  atlantic_epiphyte    dryflor 
-#>        137        3000        1271        1224               518           1
+#>       bien        gbif   specieslink  atlantic_epiphyte    dryflor 
+#>        137        3000   1224               518           1
 ```
 
 ### Customizing Metadata (`create_metadata`)
 
 The functions above automatically standardize your data because the
 package contains internal metadata templates (“presets”) for GBIF,
-SpeciesLink, BIEN, and iDigBio. However, if you import occurrence data
-from an external source (e.g., a local CSV file) with different column
-names, you must first create a metadata template using
+SpeciesLink, and BIEN. However, if you import occurrence data from an
+external source (e.g., a local CSV file) with different column names,
+you must first create a metadata template using
 [`create_metadata()`](https://wevertonbio.github.io/RuHere/reference/create_metadata.md).
 This maps your original column names to the package’s standardized
 schema.

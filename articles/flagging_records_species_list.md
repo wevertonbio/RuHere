@@ -424,7 +424,7 @@ table(occ$species, occ$wcvp_flag)
 #>                              FALSE TRUE
 #>   Araucaria angustifolia       110  813
 #>   Cyanocorax caeruleus           0    0
-#>   Handroanthus serratifolius    45 2075
+#>   Handroanthus serratifolius    45 2073
 ```
 
   
@@ -465,7 +465,7 @@ table(occ$species, occ$iucn_flag)
 #>                              FALSE TRUE
 #>   Araucaria angustifolia       165  758
 #>   Cyanocorax caeruleus           0    0
-#>   Handroanthus serratifolius    43 2077
+#>   Handroanthus serratifolius    43 2075
 ```
 
   
@@ -499,7 +499,7 @@ table(occ$species, occ$bien_flag)
 #>                              FALSE TRUE
 #>   Araucaria angustifolia         0    0
 #>   Cyanocorax caeruleus           0    0
-#>   Handroanthus serratifolius    68 2052
+#>   Handroanthus serratifolius    68 2050
 ```
 
   
@@ -533,9 +533,9 @@ provide distributional information for *Cyanocorax caeruleus*:
 table(occ$species, occ$florabr_flag)
 #>                             
 #>                              FALSE TRUE
-#>   Araucaria angustifolia        25  899
+#>   Araucaria angustifolia        25  898
 #>   Cyanocorax caeruleus           0    0
-#>   Handroanthus serratifolius     5 2116
+#>   Handroanthus serratifolius     5 2113
 ```
 
   
@@ -569,7 +569,7 @@ table(occ$species, occ$faunabr_flag)
 #>                             
 #>                              FALSE TRUE
 #>   Araucaria angustifolia         0    0
-#>   Cyanocorax caeruleus           8 1027
+#>   Cyanocorax caeruleus           7 1023
 #>   Handroanthus serratifolius     0    0
 ```
 
@@ -648,12 +648,12 @@ per flag and a `ggplot2` object displaying this summary as a bar plot:
 # Data.frame summarizing the number of records per flag
 flag_summary$df_summary
 #>              Flag    n
-#> 2 Outside faunabr    8
+#> 2 Outside faunabr    7
 #> 1 Outside florabr   30
 #> 5    Outside BIEN   68
 #> 3    Outside WCVP  155
 #> 4    Outside IUCN  208
-#> 6           Valid 3801
+#> 6           Valid 3793
 ```
 
   

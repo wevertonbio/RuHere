@@ -2,7 +2,7 @@
 
 A named list of data frames containing metadata templates for the main
 biodiversity data providers supported by the package (GBIF, SpeciesLink,
-iDigBio, and BIEN).
+and BIEN).
 
 These templates are used internally by
 [`format_columns()`](https://wevertonbio.github.io/RuHere/reference/format_columns.md)
@@ -21,8 +21,6 @@ A named list of four data frames:
 - **`$gbif`** — template for GBIF dataset.
 
 - **`$specieslink`** — template for SpeciesLink dataset.
-
-- **`$idigbio`** — template for iDigBio dataset.
 
 - **`$bien`** — template for BIEN dataset.
 

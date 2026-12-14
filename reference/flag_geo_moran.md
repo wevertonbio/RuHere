@@ -242,7 +242,7 @@ occ_geo_moran$distance
 sum(occ_geo_moran$occ$thin_geo_flag) #Retained
 #> [1] 356
 sum(!occ_geo_moran$occ$thin_geo_flag) #Flagged for thinning out
-#> [1] 568
+#> [1] 567
 # Results os the spatial autocorrelation analysis
 occ_geo_moran$imoran
 #>                   species Distance     bio_1     bio_7    bio_12 median_moran
@@ -250,9 +250,9 @@ occ_geo_moran$imoran
 #> 10 Araucaria angustifolia       10 0.1586904 0.3106287 0.1722410    0.1722410
 #> 20 Araucaria angustifolia       20 0.1424202 0.2917658 0.1614796    0.1614796
 #> 30 Araucaria angustifolia       30 0.1212340 0.2608837 0.1500443    0.1500443
-#>    mean_moran min_moran max_moran n_filtered all_records   prop_lost
-#> 5   0.2369541 0.1770229 0.3494990        923         924 0.001082251
-#> 10  0.2138533 0.1586904 0.3106287        689         924 0.254329004
-#> 20  0.1985552 0.1424202 0.2917658        469         924 0.492424242
-#> 30  0.1773873 0.1212340 0.2608837        356         924 0.614718615
+#>    mean_moran min_moran max_moran n_filtered all_records prop_lost
+#> 5   0.2369541 0.1770229 0.3494990        923         923 0.0000000
+#> 10  0.2138533 0.1586904 0.3106287        689         923 0.2535211
+#> 20  0.1985552 0.1424202 0.2917658        469         923 0.4918743
+#> 30  0.1773873 0.1212340 0.2608837        356         923 0.6143012
 ```

@@ -84,5 +84,5 @@ occ_country <- standardize_countries(occ = occurrences,
 occ_country_checked <- check_countries(occ = occ_country,
                                        country_column = "country_suggested")
 #> Testing countries...
-#> 51 records fall in wrong countries
+#> 50 records fall in wrong countries
 ```

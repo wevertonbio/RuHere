@@ -59,5 +59,5 @@ head(occ_flagged)
 table(occ_flagged$correct_country)
 #> 
 #> FALSE  TRUE 
-#>     6  2610 
+#>     5  2595 
 ```

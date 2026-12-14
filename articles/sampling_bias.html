@@ -154,7 +154,7 @@ record as the priority:</p>
 <code class="sourceCode R"><span><span class="co"># Thin records using a 10 km distance threshold</span></span>
 <span><span class="va">occ_thin</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/thin_geo.html">thin_geo</a></span><span class="op">(</span>occ <span class="op">=</span> <span class="va">occ</span>, d <span class="op">=</span> <span class="fl">10</span>, prioritary_column <span class="op">=</span> <span class="st">"year"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">!</span><span class="va">occ_thin</span><span class="op">$</span><span class="va">thin_geo_flag</span><span class="op">)</span>  <span class="co"># Number of records flagged for removal</span></span>
-<span><span class="co">#&gt; [1] 1860</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 1850</span></span></code></pre></div>
 <p><br></p>
 <p>The function flagged 1,860 records for removal. Let’s visualize the
 flagged records using <code><a href="../reference/map_here.html">map_here()</a></code> and create a heatmap with
@@ -213,23 +213,23 @@ maximum), along with the number of retained records
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">occ_geo_moran</span><span class="op">$</span><span class="va">imoran</span></span>
 <span><span class="co">#&gt;                   species Distance     bio_1     bio_7    bio_12 median_moran</span></span>
-<span><span class="co">#&gt; 1  Araucaria angustifolia        1 0.2770973 0.4317940 0.2817309    0.2817309</span></span>
-<span><span class="co">#&gt; 3  Araucaria angustifolia        3 0.2112889 0.3769774 0.2143917    0.2143917</span></span>
-<span><span class="co">#&gt; 5  Araucaria angustifolia        5 0.1760223 0.3482783 0.1852354    0.1852354</span></span>
-<span><span class="co">#&gt; 7  Araucaria angustifolia        7 0.1690197 0.3247761 0.1728955    0.1728955</span></span>
-<span><span class="co">#&gt; 10 Araucaria angustifolia       10 0.1581986 0.3097439 0.1696517    0.1696517</span></span>
+<span><span class="co">#&gt; 1  Araucaria angustifolia        1 0.2771539 0.4320589 0.2817062    0.2817062</span></span>
+<span><span class="co">#&gt; 3  Araucaria angustifolia        3 0.2112876 0.3771621 0.2143152    0.2143152</span></span>
+<span><span class="co">#&gt; 5  Araucaria angustifolia        5 0.1759602 0.3482855 0.1850809    0.1850809</span></span>
+<span><span class="co">#&gt; 7  Araucaria angustifolia        7 0.1689548 0.3246302 0.1726945    0.1726945</span></span>
+<span><span class="co">#&gt; 10 Araucaria angustifolia       10 0.1580735 0.3091663 0.1693826    0.1693826</span></span>
 <span><span class="co">#&gt; 15 Araucaria angustifolia       15 0.1489380 0.2855890 0.1617572    0.1617572</span></span>
 <span><span class="co">#&gt; 20 Araucaria angustifolia       20 0.1412617 0.2885731 0.1568221    0.1568221</span></span>
 <span><span class="co">#&gt; 30 Araucaria angustifolia       30 0.1180864 0.2676711 0.1647299    0.1647299</span></span>
 <span><span class="co">#&gt;    mean_moran min_moran max_moran n_filtered all_records prop_lost</span></span>
-<span><span class="co">#&gt; 1   0.3302074 0.2770973 0.4317940       1270        2426 0.4765045</span></span>
-<span><span class="co">#&gt; 3   0.2675526 0.2112889 0.3769774        935        2426 0.6145919</span></span>
-<span><span class="co">#&gt; 5   0.2365120 0.1760223 0.3482783        777        2426 0.6797197</span></span>
-<span><span class="co">#&gt; 7   0.2222304 0.1690197 0.3247761        672        2426 0.7230008</span></span>
-<span><span class="co">#&gt; 10  0.2125314 0.1581986 0.3097439        566        2426 0.7666941</span></span>
-<span><span class="co">#&gt; 15  0.1987614 0.1489380 0.2855890        439        2426 0.8190437</span></span>
-<span><span class="co">#&gt; 20  0.1955523 0.1412617 0.2885731        353        2426 0.8544930</span></span>
-<span><span class="co">#&gt; 30  0.1834958 0.1180864 0.2676711        251        2426 0.8965375</span></span></code></pre></div>
+<span><span class="co">#&gt; 1   0.3303063 0.2771539 0.4320589       1269        2415 0.4745342</span></span>
+<span><span class="co">#&gt; 3   0.2675883 0.2112876 0.3771621        934        2415 0.6132505</span></span>
+<span><span class="co">#&gt; 5   0.2364422 0.1759602 0.3482855        776        2415 0.6786749</span></span>
+<span><span class="co">#&gt; 7   0.2220932 0.1689548 0.3246302        671        2415 0.7221532</span></span>
+<span><span class="co">#&gt; 10  0.2122075 0.1580735 0.3091663        565        2415 0.7660455</span></span>
+<span><span class="co">#&gt; 15  0.1987614 0.1489380 0.2855890        439        2415 0.8182195</span></span>
+<span><span class="co">#&gt; 20  0.1955523 0.1412617 0.2885731        353        2415 0.8538302</span></span>
+<span><span class="co">#&gt; 30  0.1834958 0.1180864 0.2676711        251        2415 0.8960663</span></span></code></pre></div>
 <p><br></p>
 <p>The “best” distance that reduces the spatial autocorrelation without
 discarding too many records was 15km. Using this threshold, 2,040
@@ -240,7 +240,7 @@ records were flagged.</p>
 <span><span class="co">#&gt; [1] "15"</span></span>
 <span><span class="co"># Number of flagged records using this distance to thin</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">!</span><span class="va">occ_geo_moran</span><span class="op">$</span><span class="va">occ</span><span class="op">$</span><span class="va">thin_geo_flag</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 1987</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 1976</span></span></code></pre></div>
 <p><br></p>
 <p>Visual inspection shows an even more uniform heatmap:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
@@ -301,7 +301,7 @@ these redundant records using <code><a href="../reference/thin_env.html">thin_en
 <span>                         prioritary_column <span class="op">=</span> <span class="st">"year"</span><span class="op">)</span></span>
 <span><span class="co"># Number of flagged (redundant) records</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">!</span><span class="va">occ_thin_env</span><span class="op">$</span><span class="va">thin_env_flag</span><span class="op">)</span> <span class="co">#Number of flagged records</span></span>
-<span><span class="co">#&gt; [1] 2227</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 2216</span></span></code></pre></div>
 <p><br></p>
 <p>The function flagged 2,227 records. Let’s visualize these and create
 a heatmap of the remaining data.</p>
@@ -349,22 +349,22 @@ records (<code>n_filtered</code>) and the proportion of records flagged
 <span><span class="co">#&gt; 5  Araucaria angustifolia      5 0.2401256 0.3282298 0.1749087    0.2401256</span></span>
 <span><span class="co">#&gt; 10 Araucaria angustifolia     10 0.2099819 0.3770858 0.1764008    0.2099819</span></span>
 <span><span class="co">#&gt; 20 Araucaria angustifolia     20 0.1762887 0.3638996 0.1923568    0.1923568</span></span>
-<span><span class="co">#&gt; 30 Araucaria angustifolia     30 0.1787372 0.3657022 0.1944775    0.1944775</span></span>
-<span><span class="co">#&gt; 40 Araucaria angustifolia     40 0.1903925 0.3540410 0.1927357    0.1927357</span></span>
+<span><span class="co">#&gt; 30 Araucaria angustifolia     30 0.1786747 0.3657389 0.1942846    0.1942846</span></span>
+<span><span class="co">#&gt; 40 Araucaria angustifolia     40 0.1903213 0.3540770 0.1925858    0.1925858</span></span>
 <span><span class="co">#&gt; 50 Araucaria angustifolia     50 0.1873899 0.3515700 0.1926828    0.1926828</span></span>
-<span><span class="co">#&gt; 60 Araucaria angustifolia     60 0.1839720 0.3525726 0.1930614    0.1930614</span></span>
-<span><span class="co">#&gt; 70 Araucaria angustifolia     70 0.1839973 0.3561391 0.1930398    0.1930398</span></span>
-<span><span class="co">#&gt; 80 Araucaria angustifolia     80 0.1865604 0.3558738 0.1934019    0.1934019</span></span>
+<span><span class="co">#&gt; 60 Araucaria angustifolia     60 0.1839089 0.3526150 0.1929035    0.1929035</span></span>
+<span><span class="co">#&gt; 70 Araucaria angustifolia     70 0.1839365 0.3561805 0.1928848    0.1928848</span></span>
+<span><span class="co">#&gt; 80 Araucaria angustifolia     80 0.1864989 0.3559116 0.1932474    0.1932474</span></span>
 <span><span class="co">#&gt;    mean_moran min_moran max_moran n_filtered all_records prop_lost</span></span>
-<span><span class="co">#&gt; 5   0.2477547 0.1749087 0.3282298         57        2426 0.9765045</span></span>
-<span><span class="co">#&gt; 10  0.2544895 0.1764008 0.3770858        199        2426 0.9179720</span></span>
-<span><span class="co">#&gt; 20  0.2441817 0.1762887 0.3638996        504        2426 0.7922506</span></span>
-<span><span class="co">#&gt; 30  0.2463056 0.1787372 0.3657022        658        2426 0.7287716</span></span>
-<span><span class="co">#&gt; 40  0.2457231 0.1903925 0.3540410        715        2426 0.7052762</span></span>
-<span><span class="co">#&gt; 50  0.2438809 0.1873899 0.3515700        748        2426 0.6916735</span></span>
-<span><span class="co">#&gt; 60  0.2432020 0.1839720 0.3525726        757        2426 0.6879637</span></span>
-<span><span class="co">#&gt; 70  0.2443921 0.1839973 0.3561391        767        2426 0.6838417</span></span>
-<span><span class="co">#&gt; 80  0.2452787 0.1865604 0.3558738        769        2426 0.6830173</span></span></code></pre></div>
+<span><span class="co">#&gt; 5   0.2477547 0.1749087 0.3282298         57        2415 0.9763975</span></span>
+<span><span class="co">#&gt; 10  0.2544895 0.1764008 0.3770858        199        2415 0.9175983</span></span>
+<span><span class="co">#&gt; 20  0.2441817 0.1762887 0.3638996        504        2415 0.7913043</span></span>
+<span><span class="co">#&gt; 30  0.2462327 0.1786747 0.3657389        657        2415 0.7279503</span></span>
+<span><span class="co">#&gt; 40  0.2456613 0.1903213 0.3540770        714        2415 0.7043478</span></span>
+<span><span class="co">#&gt; 50  0.2438809 0.1873899 0.3515700        748        2415 0.6902692</span></span>
+<span><span class="co">#&gt; 60  0.2431424 0.1839089 0.3526150        756        2415 0.6869565</span></span>
+<span><span class="co">#&gt; 70  0.2443339 0.1839365 0.3561805        766        2415 0.6828157</span></span>
+<span><span class="co">#&gt; 80  0.2452193 0.1864989 0.3559116        768        2415 0.6819876</span></span></code></pre></div>
 <p><br></p>
 <p>The “best” number of bins that reduces the spatial autocorrelation
 without discarding too many records was 70. With this threshold, 1,659
@@ -375,7 +375,7 @@ records were flagged.</p>
 <span><span class="co">#&gt; [1] 70</span></span>
 <span><span class="co"># Number of flagged records using this distance to thin</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">!</span><span class="va">occ_env_moran</span><span class="op">$</span><span class="va">occ</span><span class="op">$</span><span class="va">thin_env_flag</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 1659</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 1649</span></span></code></pre></div>
 <p><br></p>
 <p>Let’s check the distribution of these records and the heatmap
 generated with the unflagged records:</p>

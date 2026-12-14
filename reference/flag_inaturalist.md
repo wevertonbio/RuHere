@@ -64,11 +64,11 @@ occ_inat <- flag_inaturalist(occ = occurrences, research_grade = FALSE)
 table(occ_inat$inaturalist_flag) # Number of records flagged (FALSE)
 #> 
 #> TRUE 
-#> 4080 
+#> 4071 
 # Flag all iNaturalist records (including Research Grade)
 occ_inat <- flag_inaturalist(occ = occurrences, research_grade = TRUE)
 table(occ_inat$inaturalist_flag) # Number of records flagged (FALSE)
 #> 
 #> FALSE  TRUE 
-#>   869  3211 
+#>   869  3202 
 ```

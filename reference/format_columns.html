@@ -74,13 +74,13 @@
 
 <dl><dt id="arg-occ">occ<a class="anchor" aria-label="anchor" href="#arg-occ"></a></dt>
 <dd><p>(data.frame or data.table) a dataset with occurrence records,
-preferably obtained from <code><a href="import_gbif.html">import_gbif()</a></code>, <code><a href="get_specieslink.html">get_specieslink()</a></code>, <code><a href="get_bien.html">get_bien()</a></code>,
-or <code><a href="get_idigbio.html">get_idigbio()</a></code>.</p></dd>
+preferably obtained from <code><a href="import_gbif.html">import_gbif()</a></code>, <code><a href="get_specieslink.html">get_specieslink()</a></code>, or
+<code><a href="get_bien.html">get_bien()</a></code>.</p></dd>
 
 
 <dt id="arg-metadata">metadata<a class="anchor" aria-label="anchor" href="#arg-metadata"></a></dt>
 <dd><p>(character or data.frame) if a character, one of 'gbif',
-'specieslink', 'bien', or 'idigbio', specifying which metadata template to
+'specieslink', or 'bien', specifying which metadata template to
 use (the corresponding data frames are available in
 <code><a href="prepared_metadata.html">RuHere::prepared_metadata</a></code>). If a data.frame is provided, it must have 21
 columns (see <strong>Details</strong>).</p></dd>
@@ -96,8 +96,8 @@ with the exact name stored in the scientificName column. Default is TRUE.</p></d
 <dd><p>(character) the column name in metadata from which to
 extract the binomial name. Only applicable if <code>extract_binomial = TRUE</code>.
 If <code>metadata</code> corresponds to one of the predefined sources ('gbif',
-specieslink', 'bien', or 'idigbio'), predefined columns will be used
-automatically. Default is "scientificName".</p></dd>
+specieslink', or 'bien'), predefined columns will be used automatically.
+Default is "scientificName".</p></dd>
 
 
 <dt id="arg-include-subspecies">include_subspecies<a class="anchor" aria-label="anchor" href="#arg-include-subspecies"></a></dt>
@@ -180,10 +180,6 @@ municipality', 'locality', 'eventDate','recordedBy', 'identifiedBy',
 <span class="r-in"><span><span class="co"># Example with BIEN</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"occ_bien"</span>, package <span class="op">=</span> <span class="st">"RuHere"</span><span class="op">)</span> <span class="co">#Import data example</span></span></span>
 <span class="r-in"><span><span class="va">bien_standardized</span> <span class="op">&lt;-</span> <span class="fu">format_columns</span><span class="op">(</span><span class="va">occ_bien</span>, metadata <span class="op">=</span> <span class="st">"bien"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="co"># Example with idigbio</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"occ_idig"</span>, package <span class="op">=</span> <span class="st">"RuHere"</span><span class="op">)</span> <span class="co">#Import data example</span></span></span>
-<span class="r-in"><span><span class="va">idig_standardized</span> <span class="op">&lt;-</span> <span class="fu">format_columns</span><span class="op">(</span><span class="va">occ_idig</span>, metadata <span class="op">=</span> <span class="st">"idigbio"</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

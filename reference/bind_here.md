@@ -1,8 +1,8 @@
 # Bind occurrences after standardizing columns
 
 Combines multiple occurrence data frames (for example, from GBIF,
-SpeciesLink, BIEN, or iDigBio) into a single standardized dataset. This
-is particularly useful after using
+SpeciesLink, or BIEN) into a single standardized dataset. This is
+particularly useful after using
 [`format_columns()`](https://wevertonbio.github.io/RuHere/reference/format_columns.md)
 to ensure column compatibility across data sources.
 
@@ -53,10 +53,7 @@ splink_standardized <- format_columns(occ_splink, metadata = "specieslink")
 # Import and standardize BIEN
 data("occ_bien", package = "RuHere") #Import data example
 bien_standardized <- format_columns(occ_bien, metadata = "bien")
-# Import and standardize idigbio
-data("occ_idig", package = "RuHere") #Import data example
-idig_standardized <- format_columns(occ_idig, metadata = "idigbio")
 # Merge all
 all_occ <- bind_here(gbif_standardized, splink_standardized,
-                      bien_standardized, idig_standardized)
+                     bien_standardized)
 ```

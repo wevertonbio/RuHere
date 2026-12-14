@@ -30,15 +30,14 @@ format_columns(
   preferably obtained from
   [`import_gbif()`](https://wevertonbio.github.io/RuHere/reference/import_gbif.md),
   [`get_specieslink()`](https://wevertonbio.github.io/RuHere/reference/get_specieslink.md),
-  [`get_bien()`](https://wevertonbio.github.io/RuHere/reference/get_bien.md),
   or
-  [`get_idigbio()`](https://wevertonbio.github.io/RuHere/reference/get_idigbio.md).
+  [`get_bien()`](https://wevertonbio.github.io/RuHere/reference/get_bien.md).
 
 - metadata:
 
   (character or data.frame) if a character, one of 'gbif',
-  'specieslink', 'bien', or 'idigbio', specifying which metadata
-  template to use (the corresponding data frames are available in
+  'specieslink', or 'bien', specifying which metadata template to use
+  (the corresponding data frames are available in
   [`RuHere::prepared_metadata`](https://wevertonbio.github.io/RuHere/reference/prepared_metadata.md)).
   If a data.frame is provided, it must have 21 columns (see
   **Details**).
@@ -54,7 +53,7 @@ format_columns(
   (character) the column name in metadata from which to extract the
   binomial name. Only applicable if `extract_binomial = TRUE`. If
   `metadata` corresponds to one of the predefined sources ('gbif',
-  specieslink', 'bien', or 'idigbio'), predefined columns will be used
+  specieslink', or 'bien'), predefined columns will be used
   automatically. Default is "scientificName".
 
 - include_subspecies:
@@ -139,7 +138,4 @@ splink_standardized <- format_columns(occ_splink, metadata = "specieslink")
 # Example with BIEN
 data("occ_bien", package = "RuHere") #Import data example
 bien_standardized <- format_columns(occ_bien, metadata = "bien")
-# Example with idigbio
-data("occ_idig", package = "RuHere") #Import data example
-idig_standardized <- format_columns(occ_idig, metadata = "idigbio")
 ```

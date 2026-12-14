@@ -154,12 +154,9 @@ coordinates using a map retrieved from <code>rnaturalearthdata::states50</code>.
 <span class="r-in"><span><span class="co"># Import and standardize BIEN</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"occ_bien"</span>, package <span class="op">=</span> <span class="st">"RuHere"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">bien_standardized</span> <span class="op">&lt;-</span> <span class="fu"><a href="format_columns.html">format_columns</a></span><span class="op">(</span><span class="va">occ_bien</span>, metadata <span class="op">=</span> <span class="st">"bien"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="co"># Import and standardize idigbio</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"occ_idig"</span>, package <span class="op">=</span> <span class="st">"RuHere"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">idig_standardized</span> <span class="op">&lt;-</span> <span class="fu"><a href="format_columns.html">format_columns</a></span><span class="op">(</span><span class="va">occ_idig</span>, metadata <span class="op">=</span> <span class="st">"idigbio"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># Merge all</span></span></span>
 <span class="r-in"><span><span class="va">all_occ</span> <span class="op">&lt;-</span> <span class="fu"><a href="bind_here.html">bind_here</a></span><span class="op">(</span><span class="va">gbif_standardized</span>, <span class="va">splink_standardized</span>,</span></span>
-<span class="r-in"><span>                     <span class="va">bien_standardized</span>, <span class="va">idig_standardized</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                     <span class="va">bien_standardized</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># Standardize countries</span></span></span>
 <span class="r-in"><span><span class="va">occ_standardized</span> <span class="op">&lt;-</span> <span class="fu"><a href="standardize_countries.html">standardize_countries</a></span><span class="op">(</span>occ <span class="op">=</span> <span class="va">all_occ</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># Standardize states</span></span></span>
