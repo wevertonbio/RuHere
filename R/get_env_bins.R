@@ -60,6 +60,10 @@ get_env_bins <- function(occ, species = "species",
     stop("'occ' must be a data.frame, not ", class(occ))
   }
 
+  if (nrow(occ) == 0) {
+    stop("'occ' must contain at least one row")
+  }
+
   # Force occ to be a dataframe
   if(inherits(occ, "data.table"))
     occ <- as.data.frame(occ)

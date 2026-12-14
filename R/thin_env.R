@@ -104,8 +104,8 @@ thin_env <- function(occ, species = "species",
   if (!is.numeric(n_bins) || length(n_bins) != 1 || is.na(n_bins)) {
     stop("'n_bins' must be a single numeric value")
   }
-  if (n_bins <= 0) {
-    stop("'n_bins' must be a positive number")
+  if (n_bins < 2) {
+    stop("'n_bins' must be >= 2")
   }
 
   #--- prioritary_column checks ---
@@ -151,32 +151,27 @@ thin_env <- function(occ, species = "species",
     # Append results
     occ_x$bin <- b$data$block_id
     # Get NA
-    if(anyNA(occ_x$bin)){
+    if (anyNA(occ_x$bin)) {
       occ_na <- occ_x[is.na(occ_x$bin), ]
       occ_x <- occ_x[!is.na(occ_x$bin), ]
-      # Which flag add in NA?
-      if(flag_for_NA){
-        occ_na$thin_env_flag[is.na(occ_na$bin)] <- TRUE
-      } else {
-        occ_na$thin_env_flag[is.na(occ_na$bin)] <- FALSE
-      }
+      occ_na$thin_env_flag <- flag_for_NA
     } else {
       occ_na <- data.frame()
     }
 
-    # Flag duplicates
-    if(is.null(prioritary_column)){
-      groups <- split(seq_len(nrow(occ_x)), occ_x["bin"], drop = TRUE)
-      occ_x$thin_env_flag <- FALSE
-      occ_x$thin_env_flag[ sapply(groups, `[`, 1) ] <- TRUE
-    }
-
-    if(!is.null(prioritary_column)){
-      ord <- order(occ_x[[prioritary_column]], decreasing = decreasing)
-      occ_x <- occ_x[ord, ]
-      grp <- interaction(occ_x["bin"], drop = TRUE)
-      occ_x$thin_env_flag <- !duplicated(grp)
-      occ_x <- occ_x[order(ord), ]
+    # Flag duplicates only if there are non-NA records
+    if (nrow(occ_x) > 0) {
+      if (is.null(prioritary_column)) {
+        groups <- split(seq_len(nrow(occ_x)), occ_x["bin"], drop = TRUE)
+        occ_x$thin_env_flag <- FALSE
+        occ_x$thin_env_flag[sapply(groups, `[`, 1)] <- TRUE
+      } else {
+        ord <- order(occ_x[[prioritary_column]], decreasing = decreasing)
+        occ_x <- occ_x[ord, ]
+        grp <- interaction(occ_x["bin"], drop = TRUE)
+        occ_x$thin_env_flag <- !duplicated(grp)
+        occ_x <- occ_x[order(ord), ]
+      }
     }
 
     if(nrow(occ_na) > 0){

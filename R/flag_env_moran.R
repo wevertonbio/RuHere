@@ -186,12 +186,11 @@ flag_env_moran <- function(occ,
          paste(missing_cols, collapse = ", "), call. = FALSE)
   }
 
-  # n_bins must be numeric vector with positive values
   if (!inherits(n_bins, "numeric")) {
     stop("'n_bins' must be a numeric vector.", call. = FALSE)
   }
-  if (any(n_bins <= 0)) {
-    stop("'n_bins' must contain only values > 0 (in km).", call. = FALSE)
+  if (any(n_bins < 2)) {
+    stop("'n_bins' must contain only values >= 2.", call. = FALSE)
   }
 
   # distance
@@ -293,13 +292,14 @@ flag_env_moran <- function(occ,
       env_layers <- terra::crop(env_layers, ca, mask = TRUE)
     }
 
-    #Run PCA of variables in the pseudo_M
+    # Run PCA of variables in the pseudo_M
     pca <- terra::prcomp(env_layers, scale = TRUE, center = TRUE)
 
-    #Select axis that explain 90%
-    variance_explained <- cumsum(pca[["sdev"]] / sum(pca[["sdev"]]) * 100)
-    n_axis <- length(variance_explained) - (length(variance_explained[variance_explained > 90]) - 1)
-    #Predict variables to space
+    # Select axes that explain at least 90% of the variance
+    variance_explained <- cumsum(pca[["sdev"]]^2 / sum(pca[["sdev"]]^2) * 100)
+    n_axis <- which(variance_explained >= 90)[1]
+
+    # Predict variables to space
     env_layers <- terra::predict(env_layers, pca, index = 1:n_axis)
   } #End of PCA
 
@@ -320,52 +320,54 @@ flag_env_moran <- function(occ,
   names(filtered) <- n_bins
 
   ## Calculate spatial autoccorelation (Moran I)
-  if(verbose) message("Calculating spatial autocorrelation using Moran Index...")
-  imoran <- lapply(names(filtered), function(x){
-    tryCatch({ #Avoid errors
-      # Append results to occ
+  if (verbose) message("Calculating spatial autocorrelation using Moran Index...")
+  imoran <- lapply(names(filtered), function(x) {
+    tryCatch({
       filtered_x <- cbind(occ[, c(long, lat)], "thin_env_flag" = filtered[[x]])
-      # Remove flagged
       filtered_x <- filtered_x[filtered_x$thin_env_flag, ]
       coord <- filtered_x[, c(long, lat)]
-      # Extract data
       data <- data.frame(terra::extract(env_layers, coord, ID = FALSE))
-      # Get matrix of inverse distance
-      if(distance == "haversine"){
+
+      if (distance == "haversine") {
         distm <- fields::rdist.earth(x1 = coord, miles = FALSE)
-      } else if(distance == "euclidean"){
+      } else if (distance == "euclidean") {
         distm <- as.matrix(stats::dist(coord))
       }
-      # Get inverse of distance
-      distm <-  1/distm
-      # Remove non finite values
+
+      distm <- 1 / distm
       diag(distm) <- 0
       distm[is.infinite(distm)] <- 0
-      imoran_x <- apply(data, 2, function(x){
-        moranfast(x = as.numeric(x), weight = distm, na_rm = TRUE,
-                  scaled = TRUE)$observed})
-    })
-  })
-  names(imoran) <- n_bins
-  imorandf <- as.data.frame(do.call("rbind", imoran))
 
-  #Get distances available
-  d_i <- as.character(n_bins[sapply(imoran, function(i) inherits(i, "numeric"))])
+      apply(data, 2, function(v) {
+        moranfast(x = as.numeric(v), weight = distm, na_rm = TRUE,
+                  scaled = TRUE)$observed
+      })
+    }, error = function(e) NULL)
+  })
+
+  names(imoran) <- n_bins
+  valid_idx <- sapply(imoran, function(i) inherits(i, "numeric"))
+  if (!any(valid_idx)) {
+    stop("Moran's I could not be calculated for any value of 'n_bins'.", call. = FALSE)
+  }
+
+  imorandf <- as.data.frame(do.call("rbind", imoran[valid_idx]))
+
+  # Keep n_bins numeric for proper max() comparison
+  d_i <- n_bins[valid_idx]
   imorandf$n_bins <- d_i
   imorandf <- relocate_before(imorandf, "n_bins", names(imorandf)[1])
 
-
-  #Get mean, median, min and max of imoran across PCA variables
+  # Summaries across variables
   cols <- names(env_layers)
   m <- imorandf[, cols, drop = FALSE]
-  imorandf$median_moran <- apply(m, 1, stats::median)
-  imorandf$mean_moran <- rowMeans(m)
-  imorandf$min_moran <- apply(m, 1, min)
-  imorandf$max_moran <- apply(m, 1, max)
+  imorandf$median_moran <- apply(m, 1, stats::median, na.rm = TRUE)
+  imorandf$mean_moran <- rowMeans(m, na.rm = TRUE)
+  imorandf$min_moran <- apply(m, 1, min, na.rm = TRUE)
+  imorandf$max_moran <- apply(m, 1, max, na.rm = TRUE)
 
-
-  #Get number of records remained in each distance
-  imorandf$n_filtered <- sapply(filtered[d_i], sum, na.rm = TRUE)
+  # Index list using character names
+  imorandf$n_filtered <- sapply(filtered[as.character(d_i)], sum, na.rm = TRUE)
 
   #Put name of the specie in the dataframe and total number of records
   imorandf$species <- spp
@@ -381,28 +383,30 @@ flag_env_moran <- function(occ,
 
   #Filtering distances: select lower autocorrelation (first quantile) which
   # keeps the maximum number of occurrences
-  if(min(imorandf[[moran_summary]]) > 0) {
-    # 1. Create column `to_filter` based on the value in `moran_summary`
+  if (min(imorandf[[moran_summary]], na.rm = TRUE) > 0) {
     finalfilter <- imorandf
     finalfilter$to_filter <- finalfilter[[moran_summary]]
-    # 2. Filter: keep rows where to_filter > min_imoran
-    finalfilter <- finalfilter[finalfilter$to_filter > min_imoran, ,
+
+    # Keep rows where to_filter >= min_imoran and n_filtered >= min_records
+    finalfilter <- finalfilter[!is.na(finalfilter$to_filter) &
+                                 finalfilter$to_filter >= min_imoran, ,
                                drop = FALSE]
-    # 3. Filter: keep rows where n_filtered >= min_records
     finalfilter <- finalfilter[finalfilter$n_filtered >= min_records, ,
                                drop = FALSE]
-    # 4. Round `to_filter` to 2 decimal places
+
+    if (nrow(finalfilter) == 0) {
+      stop("No dataset met the 'min_imoran' and 'min_records' criteria.", call. = FALSE)
+    }
+
     finalfilter$to_filter <- round(finalfilter$to_filter, 2)
-    # 5. Filter: keep rows where to_filter <= 25th percentile
-    q25 <- stats::quantile(finalfilter$to_filter)[2]
+    q25 <- stats::quantile(finalfilter$to_filter, probs = 0.25, na.rm = TRUE)
     finalfilter <- finalfilter[finalfilter$to_filter <= q25, , drop = FALSE]
-    # 6. Filter: keep only rows with the maximum n_filtered
+
     max_n <- max(finalfilter$n_filtered)
     finalfilter <- finalfilter[finalfilter$n_filtered == max_n, , drop = FALSE]
-    # 7. Keep only the row with the maximum n_bins
+
     max_bins <- max(finalfilter$n_bins)
     finalfilter <- finalfilter[finalfilter$n_bins == max_bins, , drop = FALSE]
-    # 8. Remove temporary column
     finalfilter$to_filter <- NULL
   } else {
     finalfilter <- imorandf[imorandf$n_bins == max(imorandf$n_bins), ,

@@ -17,12 +17,12 @@ flag_consensus(
 has been processed by two or more flagging functions.}
 
 \item{flags}{(character) a string vector with the names of the flags to be
-used in the consensus evaluation. See details for see the options.}
+used in the consensus evaluation. See Details for available options.}
 
 \item{consensus_rule}{(character) A string specifying how the consensus
 should be computed. Options are \code{"all_true"} (record passes the consensus
 only when \strong{all} flags are \code{TRUE}) or \code{"any_true"} (record passes the
-consensus when \strong{at least one} flag is \code{TRUE}). Default is \code{"all_true"}}
+consensus when \strong{at least one} flag is \code{TRUE}). Default is \code{"all_true"}.}
 
 \item{flag_name}{(character) name of the column that will store the
 consensus result. Default is \code{"consensus_flag"}.}
@@ -39,7 +39,7 @@ for retention, while \code{FALSE} indicates it failed and is flagged as
 potentially problematic.
 }
 \description{
-This functions creates a new column representing the consensus across
+This function creates a new column representing the consensus across
 multiple flag columns. The consensus can be computed in two ways:
 \itemize{
 \item \code{"all_true"}: A record passes the consensus (\code{TRUE}) only if \strong{all}
@@ -49,7 +49,7 @@ specified flag is \code{TRUE}.
 }
 }
 \details{
-The following flags are available:  correct_country, correct_state,
+The following flags are available: correct_country, correct_state,
 cultivated, fossil, inaturalist, faunabr, florabr, wcvp, iucn, bien,
 duplicated, thin_geo, thin_env, year, .val, .equ, .zer, .cap, .cen, .sea,
 .urb, .otl, .gbf, .inst, and .aohi. Flags may be combined from any category
@@ -60,7 +60,7 @@ duplicated, thin_geo, thin_env, year, .val, .equ, .zer, .cap, .cen, .sea,
 data("occ_flagged", package = "RuHere")
 
 # Get consensus using florabr, wcvp, and iucn flags
- # Valid (TRUE) only when all flags are TRUE
+# Valid (TRUE) only when all flags are TRUE
 occ_consensus_all <- flag_consensus(occ = occ_flagged,
                                     flags = c("florabr", "wcvp", "iucn"),
                                     consensus_rule = "all_true")

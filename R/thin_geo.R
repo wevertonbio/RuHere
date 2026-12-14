@@ -249,7 +249,8 @@ thin_geo <- function(occ,
 
     # Merge the flag back to the original dataframe using the 'original_id'
     occ_final <- merge(occ_x, thin_geo_flags, by = "original_id", all.x = TRUE)
-    occ_final$thin_geo_flag[is.na(occ_final$thin_geo_flag)] <- FALSE
+    if(anyNA(occ_final$thin_geo_flag)){
+      occ_final$thin_geo_flag[is.na(occ_final$thin_geo_flag)] <- FALSE}
     occ_final$original_id <- NULL
 
     return(occ_final)
