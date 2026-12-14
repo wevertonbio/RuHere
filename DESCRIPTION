@@ -20,7 +20,6 @@ Imports:
     stringi,
     RPostgreSQL,
     DBI,
-    ridigbio,
     fields,
     ggplot2,
     mapview,

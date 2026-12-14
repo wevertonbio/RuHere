@@ -6,10 +6,9 @@
 #' datasets.
 #' All column names specified as arguments must be present in the `occ` dataset.
 #'
-#' If you obtained data from GBIF, SpeciesLink, BIEN or iDigBio using the
-#' functions provided in the RuHere package, you do not need to use this
-#' function, as the package already includes metadata templates for these
-#' datasets.
+#' If you obtained data from GBIF, SpeciesLink, or BIEN using the functions
+#' provided in the RuHere package, you do not need to use this function, as the
+#' package already includes metadata templates for these datasets.
 #'
 #' @param occ (data.frame or data.table) a dataset with occurrence records to be
 #' standardized.

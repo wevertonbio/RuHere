@@ -156,7 +156,7 @@ RuHere provides several options to deal with duplicates:
 ```{r}
 # Flag records and keep the most recent and preferably from GBIF:
 # Create vector to prioritize gbif records
-preferable_datasource <- c("gbif", "specieslink", "idigbio")
+preferable_datasource <- c("gbif", "specieslink")
 occ_dup1 <- flag_duplicates(occ = new_occ, continuous_variable = "year",
                             categorical_variable = "data_source", 
                             priority_categories = preferable_datasource)

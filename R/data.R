@@ -327,32 +327,6 @@
 #' `flag_duplicates()`, `remove_flagged()`
 "occ_gbif"
 
-#' Occurrence records of azure jay from iDigBio
-#'
-#' @description
-#' A cleaned dataset of occurrence records for azure jay (*Cyanocorax caeruleus*)
-#' retrieved from the iDigBio using `get_idigbio()`.
-#'
-#' Records were cleaned using the package's internal duplicate-flagging workflow.
-#'
-#' @format
-#' A data frame containing georeferenced iDigBio occurrence records for
-#' *C. caeruleus* after all cleaning steps.
-#'
-#' @usage
-#' occ_idig
-#'
-#' @examples
-#' # First rows
-#' head(occ_idig)
-#'
-#' # Number of cleaned records
-#' nrow(occ_idig)
-#'
-#' @seealso
-#' `get_idigbio()`, `flag_duplicates()`, `remove_flagged()`
-"occ_idig"
-
 #' Occurrence records of azure jay from SpeciesLink
 #'
 #' @description
@@ -389,9 +363,9 @@
 #' - *Cyanocorax caeruleus* (Azure jay)
 #' - *Handroanthus serratifolius* (Yellow trumpet tree)
 #'
-#' Records were retrieved from **GBIF**, **speciesLink**, **BIEN**, and
-#' **iDigBio**, standardized through the package workflow, merged, and
-#' cleaned to remove duplicates.
+#' Records were retrieved from **GBIF**, **speciesLink**, and **BIEN**, and
+#' standardized through the package workflow, merged, and cleaned to remove
+#' duplicates.
 #'
 #' @format
 #' A data frame where each row represents a georeferenced occurrence
@@ -460,7 +434,7 @@
 #' @description
 #' A named list of data frames containing metadata templates for the main
 #' biodiversity data providers supported by the package (GBIF, SpeciesLink,
-#' iDigBio, and BIEN).
+#' and BIEN).
 #'
 #' These templates are used internally by `format_columns()` to harmonize
 #' columns.
@@ -484,7 +458,6 @@
 #'
 #' - **`$gbif`** — template for GBIF dataset.
 #' - **`$specieslink`** — template for SpeciesLink dataset.
-#' - **`$idigbio`** — template for iDigBio dataset.
 #' - **`$bien`** — template for BIEN dataset.
 #'
 #' @usage
@@ -690,14 +663,14 @@
 # derived_dataset_prep(
 #   citation_data = derived_data,
 #   title = "Integrated occurrence dataset for three example species",
-#   description = "A harmonized, multi-source occurrence dataset containing cleaned georeferenced records for three species: Araucaria angustifolia (Parana pine), Cyanocorax caeruleus (Azure jay), and Handroanthus serratifolius (Yellow trumpet tree). Records were retrieved from GBIF, speciesLink, BIEN, and iDigBio, standardized through the package workflow, merged, and cleaned to remove duplicates.",
+#   description = "A harmonized, multi-source occurrence dataset containing cleaned georeferenced records for three species: Araucaria angustifolia (Parana pine), Cyanocorax caeruleus (Azure jay), and Handroanthus serratifolius (Yellow trumpet tree). Records were retrieved from GBIF, speciesLink, and BIEN, standardized through the package workflow, merged, and cleaned to remove duplicates.",
 #   source_url = "https://github.com/wevertonbio/RuHere/raw/refs/heads/main/data/occurrences.rda"
 # )
 # # If output looks ok, run derived_dataset to register the dataset on GBIF
 # derived_dataset(
 #   citation_data = derived_data,
 #   title = "Integrated occurrence dataset for three example species",
-#   description = "A harmonized, multi-source occurrence dataset containing cleaned georeferenced records for three species: Araucaria angustifolia (Parana pine), Cyanocorax caeruleus (Azure jay), and Handroanthus serratifolius (Yellow trumpet tree). Records were retrieved from GBIF, speciesLink, BIEN, and iDigBio, standardized through the package workflow, merged, and cleaned to remove duplicates.",
+#   description = "A harmonized, multi-source occurrence dataset containing cleaned georeferenced records for three species: Araucaria angustifolia (Parana pine), Cyanocorax caeruleus (Azure jay), and Handroanthus serratifolius (Yellow trumpet tree). Records were retrieved from GBIF, speciesLink, and BIEN, standardized through the package workflow, merged, and cleaned to remove duplicates.",
 #   source_url = "https://github.com/wevertonbio/RuHere/raw/refs/heads/main/data/occurrences.rda"
 # )
 #

@@ -1,10 +1,10 @@
 #' Format and standardize column names and data types of an occurrence dataset
 #'
 #' @param occ (data.frame or data.table) a dataset with occurrence records,
-#' preferably obtained from `import_gbif()`, `get_specieslink()`, `get_bien()`,
-#' or `get_idigbio()`.
+#' preferably obtained from `import_gbif()`, `get_specieslink()`, or
+#' `get_bien()`.
 #' @param metadata (character or data.frame) if a character, one of 'gbif',
-#' 'specieslink', 'bien', or 'idigbio', specifying which metadata template to
+#' 'specieslink', or 'bien', specifying which metadata template to
 #' use (the corresponding data frames are available in
 #' `RuHere::prepared_metadata`). If a data.frame is provided, it must have 21
 #' columns (see **Details**).
@@ -14,8 +14,8 @@
 #' @param binomial_from (character) the column name in metadata from which to
 #' extract the binomial name. Only applicable if `extract_binomial = TRUE`.
 #' If `metadata` corresponds to one of the predefined sources ('gbif',
-#' specieslink', 'bien', or 'idigbio'), predefined columns will be used
-#' automatically. Default is "scientificName".
+#' specieslink', or 'bien'), predefined columns will be used automatically.
+#' Default is "scientificName".
 #' @param include_subspecies (logical) whether to include subspecies in the
 #' binomial name.  Only applicable if `extract_binomial = TRUE`. If TRUE, the
 #' function includes any infraspecific epithet after the pattern "subsp.".
@@ -75,10 +75,6 @@
 #' # Example with BIEN
 #' data("occ_bien", package = "RuHere") #Import data example
 #' bien_standardized <- format_columns(occ_bien, metadata = "bien")
-#' # Example with idigbio
-#' data("occ_idig", package = "RuHere") #Import data example
-#' idig_standardized <- format_columns(occ_idig, metadata = "idigbio")
-#'
 format_columns <- function(occ,
                            metadata,
                            extract_binomial = TRUE,
@@ -103,13 +99,13 @@ format_columns <- function(occ,
 
   # 2. Check metadata
   if (missing(metadata) || is.null(metadata)) {
-    stop("Argument 'metadata' is required. It must be either a string ('gbif', 'specieslink', 'bien', or 'idigbio') or a data.frame.", call. = FALSE)
+    stop("Argument 'metadata' is required. It must be either a string ('gbif', 'specieslink', or 'bien') or a data.frame.", call. = FALSE)
   }
 
   if (inherits(metadata, "character")) {
-    valid_sources <- c("gbif", "specieslink", "bien", "idigbio")
+    valid_sources <- c("gbif", "specieslink", "bien")
     if (!metadata %in% valid_sources) {
-      stop("Invalid 'metadata' value. Must be one of: 'gbif', 'specieslink', 'bien', or 'idigbio'.", call. = FALSE)
+      stop("Invalid 'metadata' value. Must be one of: 'gbif', 'specieslink', or 'bien'", call. = FALSE)
     }
     meta_df <- getExportedValue("RuHere", "prepared_metadata")
     meta_df <- meta_df[[metadata]]
@@ -259,27 +255,19 @@ Run install.packages('pbapply')", call. = FALSE)
       d[,"year"] <- "year"
     }
 
-    if(metadata == "idigbio"){
-      occ$year <- format(as.Date(occ$datecollected, format = "%Y-%m-%d"), "%Y")
-      d[,"year"] <- "year"
-    }
   }
-
 
   # Column to extract binomial species from kwonw metadata
   if(extract_binomial){
     if(inherits(metadata, "character")){
-      if(is.null(binomial_from) && metadata %in% c("gbif", "specieslink", "idigbio",
-                                                  "bien")){
+      if(is.null(binomial_from) && metadata %in% c("gbif", "specieslink",
+                                                   "bien")){
         binomial_from <- if(metadata == "gbif"){
           "acceptedScientificName"
         } else if(metadata == "specieslink"){
           "scientificname"
         } else if(metadata == "bien"){
           "scrubbed_species_binomial"
-        } else if(metadata == "idigbio"){
-          "scientificname"
-        }
       }
 
     }
@@ -298,6 +286,7 @@ Run install.packages('pbapply')", call. = FALSE)
 
   } else {
     species <- occ[, metadata$scientificName]
+  }
   }
 
   # Rename and remove columns...
@@ -383,8 +372,9 @@ Run install.packages('pbapply')", call. = FALSE)
 
   unique(occ[[column]][ind_to_fix_cc])
 
-  } #End of check encoding
   }
+    } #End of check encoding
+
   #Append data_source
   occ$data_source = data_source
 
@@ -423,5 +413,5 @@ Run install.packages('pbapply')", call. = FALSE)
   } else {
     return(occ[,c("record_id", "species", colnames(d), "data_source")])
   }
-}
+  }
 

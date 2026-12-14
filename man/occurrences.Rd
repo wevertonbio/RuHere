@@ -30,9 +30,9 @@ georeferenced records for three species:
 \item \emph{Handroanthus serratifolius} (Yellow trumpet tree)
 }
 
-Records were retrieved from \strong{GBIF}, \strong{speciesLink}, \strong{BIEN}, and
-\strong{iDigBio}, standardized through the package workflow, merged, and
-cleaned to remove duplicates.
+Records were retrieved from \strong{GBIF}, \strong{speciesLink}, and \strong{BIEN}, and
+standardized through the package workflow, merged, and cleaned to remove
+duplicates.
 }
 \examples{
 # Show the first rows

@@ -81,12 +81,9 @@ splink_standardized <- format_columns(occ_splink, metadata = "specieslink")
 # Import and standardize BIEN
 data("occ_bien", package = "RuHere")
 bien_standardized <- format_columns(occ_bien, metadata = "bien")
-# Import and standardize idigbio
-data("occ_idig", package = "RuHere")
-idig_standardized <- format_columns(occ_idig, metadata = "idigbio")
 # Merge all
 all_occ <- bind_here(gbif_standardized, splink_standardized,
-                     bien_standardized, idig_standardized)
+                     bien_standardized)
 # Standardize countries
 occ_standardized <- standardize_countries(occ = all_occ)
 }

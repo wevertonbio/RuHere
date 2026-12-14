@@ -21,7 +21,7 @@ A \code{data.frame} containing all occurrence records combined.
 }
 \description{
 Combines multiple occurrence data frames (for example, from GBIF,
-SpeciesLink, BIEN, or iDigBio) into a single standardized dataset. This is
+SpeciesLink, or BIEN) into a single standardized dataset. This is
 particularly useful after using \code{format_columns()} to ensure column
 compatibility across data sources.
 }
@@ -41,11 +41,8 @@ splink_standardized <- format_columns(occ_splink, metadata = "specieslink")
 # Import and standardize BIEN
 data("occ_bien", package = "RuHere") #Import data example
 bien_standardized <- format_columns(occ_bien, metadata = "bien")
-# Import and standardize idigbio
-data("occ_idig", package = "RuHere") #Import data example
-idig_standardized <- format_columns(occ_idig, metadata = "idigbio")
 # Merge all
 all_occ <- bind_here(gbif_standardized, splink_standardized,
-                      bien_standardized, idig_standardized)
+                     bien_standardized)
 
 }

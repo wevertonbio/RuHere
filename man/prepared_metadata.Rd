@@ -9,7 +9,6 @@ A named list of four data frames:
 \itemize{
 \item \strong{\verb{$gbif}} — template for GBIF dataset.
 \item \strong{\verb{$specieslink}} — template for SpeciesLink dataset.
-\item \strong{\verb{$idigbio}} — template for iDigBio dataset.
 \item \strong{\verb{$bien}} — template for BIEN dataset.
 }
 }
@@ -19,7 +18,7 @@ prepared_metadata
 \description{
 A named list of data frames containing metadata templates for the main
 biodiversity data providers supported by the package (GBIF, SpeciesLink,
-iDigBio, and BIEN).
+and BIEN).
 
 These templates are used internally by \code{format_columns()} to harmonize
 columns.

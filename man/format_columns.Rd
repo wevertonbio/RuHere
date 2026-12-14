@@ -21,11 +21,11 @@ format_columns(
 }
 \arguments{
 \item{occ}{(data.frame or data.table) a dataset with occurrence records,
-preferably obtained from \code{import_gbif()}, \code{get_specieslink()}, \code{get_bien()},
-or \code{get_idigbio()}.}
+preferably obtained from \code{import_gbif()}, \code{get_specieslink()}, or
+\code{get_bien()}.}
 
 \item{metadata}{(character or data.frame) if a character, one of 'gbif',
-'specieslink', 'bien', or 'idigbio', specifying which metadata template to
+'specieslink', or 'bien', specifying which metadata template to
 use (the corresponding data frames are available in
 \code{RuHere::prepared_metadata}). If a data.frame is provided, it must have 21
 columns (see \strong{Details}).}
@@ -37,8 +37,8 @@ with the exact name stored in the scientificName column. Default is TRUE.}
 \item{binomial_from}{(character) the column name in metadata from which to
 extract the binomial name. Only applicable if \code{extract_binomial = TRUE}.
 If \code{metadata} corresponds to one of the predefined sources ('gbif',
-specieslink', 'bien', or 'idigbio'), predefined columns will be used
-automatically. Default is "scientificName".}
+specieslink', or 'bien'), predefined columns will be used automatically.
+Default is "scientificName".}
 
 \item{include_subspecies}{(logical) whether to include subspecies in the
 binomial name.  Only applicable if \code{extract_binomial = TRUE}. If TRUE, the
@@ -104,8 +104,4 @@ splink_standardized <- format_columns(occ_splink, metadata = "specieslink")
 # Example with BIEN
 data("occ_bien", package = "RuHere") #Import data example
 bien_standardized <- format_columns(occ_bien, metadata = "bien")
-# Example with idigbio
-data("occ_idig", package = "RuHere") #Import data example
-idig_standardized <- format_columns(occ_idig, metadata = "idigbio")
-
 }
