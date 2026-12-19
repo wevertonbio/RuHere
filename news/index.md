@@ -1,6 +1,6 @@
 # Changelog
 
-## RuHere 1.1.2 (In development)
+## RuHere 1.1.2 (December 2026)
 
 - Fix additional_predicates in
   [`request_gbif()`](https://wevertonbio.github.io/RuHere/reference/request_gbif.md)
