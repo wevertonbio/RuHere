@@ -13,6 +13,7 @@
 * Resolve origin/column bugs and optimize spatial checks in `flag_bien()`, `flag_iucn()`, and `flag_wcvp()`.
 * In `standardize_countries()` and `standardize_states()`, resolve ambiguous fuzzy matches via coordinates and handle all-NA coordinate columns to prevent row expansion.
 * Prevent duplicate field name errors in `map_here()`.
+* Remove idigio from package because the legacy iDigBio API has been retired.
 
 # RuHere 1.1.1 (October 2026)
 
