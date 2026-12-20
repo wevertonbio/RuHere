@@ -68,6 +68,8 @@
   coordinate columns to prevent row expansion.
 - Prevent duplicate field name errors in
   [`map_here()`](https://wevertonbio.github.io/RuHere/reference/map_here.md).
+- Remove idigio from package because the legacy iDigBio API has been
+  retired.
 
 ## RuHere 1.1.1 (October 2026)
 
