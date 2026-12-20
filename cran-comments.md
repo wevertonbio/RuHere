@@ -1,3 +1,6 @@
+## Submission RuHere 1.1.2 (December 2026)
+This is the first submission of version 1.1.2
+
 ## Submission RuHere 1.1.1 (October 2026)
 This is the first submission of version 1.1.1
 
