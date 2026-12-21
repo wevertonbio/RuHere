@@ -161,8 +161,7 @@ BIEN provides modeled range maps for over 90,000 species of vascular
 plants in the New World. These maps represent hypotheses of potential
 species distributions, generated from georeferenced occurrence data,
 associated environmental variables, and ecological niche modeling
-[(Qian,
-2020)](https://www.sciencedirect.com/science/article/pii/S1439179120300906).
+[(Qian, 2020)](https://doi.org/10.1016/j.baae.2020.08.003).
 
 The
 [`bien_here()`](https://wevertonbio.github.io/RuHere/reference/bien_here.md)
